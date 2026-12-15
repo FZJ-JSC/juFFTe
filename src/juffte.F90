@@ -12,6 +12,9 @@ use dzfft2d_m
 use zdfft2d_m
 use dzfft3d_m
 use zdfft3d_m
+#ifdef USE_MPI
+use pzfft3d_m
+#endif
 use plan_m, only: juffte_plan
 use factor_m
 use utils_m
@@ -28,6 +31,8 @@ type :: fftw_plan_t
     type(juffte_plan) :: plan
 end type fftw_plan_t
 private :: fftw_plan_t, fftw_plan_new, fftw_call, fftw_run
+! param's tuning constants stay inside: np, nb and the like are users' names.
+private :: NP, NB, NBLK, L2SIZE, MAXNPU
 
 contains
 
